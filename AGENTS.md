@@ -66,7 +66,12 @@ npm test        # node:test + coverage thresholds
 
   A definition's `meta` is the definition minus `pat`, so `params` and `file`
   keep working. `srv.in` is a pattern-PREFIX tree, never definitions, so it is
-  unaffected. Requires `@voxgig/model` 11+ to build such a model.
+  unaffected.
+
+  The `@voxgig/model` peer minimum stays at 9.3.1. Versions 9.3.1 through
+  10.x can build the legacy chain and pass a well-formed list through to
+  `listmsgs`. Use 11.0.0 or later for build-time validation of the list.
+  For example, those versions reject a `pat` entry with two keys.
 
   Not yet migrated: `add`'s generators (`WEB_MSG_DECL`, `addMsg`) still emit
   and path-check the chain form.
